@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Checkbook — Editorial Design Experiment</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F4F1EA',
+                        charcoal: '#1A1918',
+                        mutedRed: '#C84B31',
+                        cobalt: '#2C5282',
+                        softYellow: '#ECC94B',
+                        warmOrange: '#DD6B20',
+                        deepBlack: '#0D0D0D'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::selection {
+            background-color: #1A1918;
+            color: #F4F1EA;
+        }
+        body {
+            background-color: #F4F1EA;
+            color: #1A1918;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Custom Custom Cursor */
+        .custom-cursor {
+            pointer-events: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+            transition: transform 0.15s ease-out, opacity 0.2s ease;
+            transform: translate(-50%, -50%);
+        }
+        .editorial-border {
+            border-color: rgba(26, 25, 24, 0.15);
+        }
+        /* Hide scrollbars for clean editorial look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-paper text-charcoal antialiased selection:bg-charcoal selection:text-paper">
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor" class="custom-cursor hidden lg:flex items-center justify-center px-3 py-1.5 bg-charcoal text-paper rounded-full text-xs font-mono uppercase tracking-widest opacity-0 scale-75 transition-all duration-200">
+        <span id="cursor-text">EXPLORE</span>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-paper/90 backdrop-blur-md border-b editorial-border transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#hero" class="font-display font-bold text-lg tracking-tighter uppercase hover:opacity-75 transition-opacity">
+                Studio Checkbook
+            </a>
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center space-x-12 font-mono text-xs tracking-widest uppercase">
+                <a href="#index" class="hover:text-mutedRed transition-colors">Work</a>
+                <a href="#process" class="hover:text-mutedRed transition-colors">Process</a>
+                <a href="#about" class="hover:text-mutedRed transition-colors">About</a>
+                <a href="#notes" class="hover:text-mutedRed transition-colors">Notes</a>
+            </nav>
+            <!-- Mobile Menu Trigger -->
+            <button id="mobile-menu-btn" class="md:hidden font-mono text-xs tracking-widest uppercase focus:outline-none">
+                [ MENU ]
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="fixed inset-0 bg-charcoal text-paper z-40 transform translate-x-full transition-transform duration-500 flex flex-col justify-between p-12 md:hidden">
+        <div class="flex justify-between items-center border-b border-paper/20 pb-6">
+            <span class="font-mono text-xs tracking-widest">NAVIGATION INDEX</span>
+            <button id="mobile-close-btn" class="font-mono text-xs tracking-widest hover:text-mutedRed">[ CLOSE ]</button>
+        </div>
+        <div class="flex flex-col space-y-8 font-display text-4xl font-bold">
+            <a href="#index" class="mobile-nav-link hover:text-mutedRed transition-colors">01. WORK</a>
+            <a href="#process" class="mobile-nav-link hover:text-mutedRed transition-colors">02. PROCESS</a>
+            <a href="#about" class="mobile-nav-link hover:text-mutedRed transition-colors">03. ABOUT</a>
+            <a href="#notes" class="mobile-nav-link hover:text-mutedRed transition-colors">04. PHILOSOPHY</a>
+        </div>
+        <div class="font-mono text-xs text-paper/60 flex justify-between">
+            <span>STUDIO CHECKBOOK 2026</span>
+            <span>EDITION / 01</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen pt-32 pb-20 px-6 flex flex-col justify-between max-w-7xl mx-auto border-b editorial-border">
+        <!-- Metadata Top -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs tracking-widest text-charcoal/70">
+            <div>FIELD NOTE / 001</div>
+            <div>DESIGN EXPERIMENT — 2026</div>
+            <div class="md:text-right">DIGITAL / EDITORIAL</div>
+        </div>
+
+        <!-- Oversized Title -->
+        <div class="my-auto py-12">
+            <div class="inline-block px-3 py-1 bg-mutedRed text-paper font-mono text-xs mb-6 tracking-widest uppercase rounded">
+                Vol. 2026.1
+            </div>
+            <h1 class="font-display font-bold text-[13vw] leading-[0.85] tracking-tight uppercase select-none">
+                STUDIO<br>
+                <span class="text-mutedRed">CHECK</span>BOOK
+            </h1>
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
+                <div class="md:col-span-6 font-sans text-lg md:text-xl font-light text-charcoal/80 leading-relaxed">
+                    An ongoing experiment in digital space, typography, and creative work. Crafted to challenge standard UI templates and feel like an interactive printed art book.
+                </div>
+                <div class="md:col-span-6 md:text-right font-mono text-xs tracking-widest text-charcoal/60 flex md:justify-end items-center space-x-3">
+                    <span class="inline-block w-2 h-2 rounded-full bg-mutedRed animate-ping"></span>
+                    <span>SCROLL TO EXPLORE ↓</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Bottom Bar -->
+        <div class="pt-8 border-t editorial-border flex flex-col md:flex-row justify-between items-start md:items-center font-mono text-xs text-charcoal/60 gap-4">
+            <div>SWISS GRID + EDITORIAL RHYTHM</div>
+            <div class="flex space-x-6">
+                <span>LAT: 9.1583° N</span>
+                <span>LON: 125.1051° E</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Index Section -->
+    <section id="index" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="mb-20 flex flex-col md:flex-row justify-between items-start md:items-end border-b editorial-border pb-6">
+            <div>
+                <span class="font-mono text-xs tracking-widest text-mutedRed uppercase block mb-2">CHAPTER 01</span>
+                <h2 class="font-display text-4xl md:text-6xl font-bold uppercase tracking-tight">Selected Work</h2>
+            </div>
+            <div class="mt-4 md:mt-0 font-mono text-xs text-charcoal/60">
+                [ HOVER TO PREVIEW ]
+            </div>
+        </div>
+
+        <!-- Projects Stack -->
+        <div class="space-y-12">
+            <!-- Project 01 -->
+            <div class="project-item group relative border-b editorial-border pb-12 cursor-pointer transition-all duration-300" data-project="01" data-title="DNS DIAGNOSTIC TOOL" data-cat="WEB / DEVELOPMENT" data-year="2026" data-color="#2C5282">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-1 font-display text-3xl md:text-4xl text-charcoal/40 group-hover:text-cobalt transition-colors font-bold">
+                        01
+                    </div>
+                    <div class="md:col-span-8">
+                        <h3 class="font-display text-4xl md:text-6xl font-bold uppercase tracking-tight group-hover:translate-x-4 transition-transform duration-300">
+                            DNS Diagnostic Tool
+                        </h3>
+                        <p class="mt-3 font-sans text-charcoal/70 max-w-xl text-sm md:text-base">
+                            Real-time network visualization and propagation lookup wrapped in a clean Swiss-inspired typographic interface.
+                        </p>
+                    </div>
+                    <div class="md:col-span-3 md:text-right font-mono text-xs text-charcoal/60 flex flex-col md:items-end space-y-1">
+                        <span class="px-2.5 py-1 bg-charcoal/5 rounded uppercase">WEB / DEVELOPMENT</span>
+                        <span>2026</span>
+                    </div>
+                </div>
+                <!-- Inline Preview Container for Project -->
+                <div class="project-preview-box hidden mt-6 p-8 bg-charcoal text-paper rounded-2xl shadow-2xl transition-all duration-500">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="font-mono text-xs text-paper/60 uppercase">CASE STUDY PREVIEW / 01</span>
+                        <button class="open-modal-btn font-mono text-xs text-softYellow hover:underline uppercase" data-target-modal="modal-01">Open Full Case Study →</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h4 class="font-display text-2xl font-bold mb-3 uppercase">Engineering Reliability</h4>
+                            <p class="font-sans text-paper/80 text-sm leading-relaxed mb-4">
+                                Built with vanilla performance in mind, minimizing overhead while delivering precise telemetry data visualization for modern web infrastructure.
+                            </p>
+                            <div class="flex space-x-3 font-mono text-xs text-softYellow">
+                                <span>#UI/UX</span>
+                                <span>#SYSTEMS</span>
+                                <span>#PERFORMANCE</span>
+                            </div>
+                        </div>
+                        <div class="bg-paper/10 p-6 rounded-xl border border-paper/15 font-mono text-xs space-y-2">
+                            <div class="text-softYellow">$ dns-lookup --target studio-checkbook.io</div>
+                            <div class="text-paper/60">Resolving nameservers... [OK]</div>
+                            <div class="text-paper/60">Propagation status across 14 global nodes... [100%]</div>
+                            <div class="text-emerald-400">Latency: 14ms (Optimal)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 02 -->
+            <div class="project-item group relative border-b editorial-border pb-12 cursor-pointer transition-all duration-300" data-project="02" data-title="AI RECEPTIONIST" data-cat="AUTOMATION / AI" data-year="2026" data-color="#C84B31">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-1 font-display text-3xl md:text-4xl text-charcoal/40 group-hover:text-mutedRed transition-colors font-bold">
+                        02
+                    </div>
+                    <div class="md:col-span-8">
+                        <h3 class="font-display text-4xl md:text-6xl font-bold uppercase tracking-tight group-hover:translate-x-4 transition-transform duration-300">
+                            AI Receptionist
+                        </h3>
+                        <p class="mt-3 font-sans text-charcoal/70 max-w-xl text-sm md:text-base">
+                            Autonomous voice and text concierge service designed with warmth, personality, and immediate contextual intelligence.
+                        </p>
+                    </div>
+                    <div class="md:col-span-3 md:text-right font-mono text-xs text-charcoal/60 flex flex-col md:items-end space-y-1">
+                        <span class="px-2.5 py-1 bg-charcoal/5 rounded uppercase">AUTOMATION / AI</span>
+                        <span>2026</span>
+                    </div>
+                </div>
+                <div class="project-preview-box hidden mt-6 p-8 bg-charcoal text-paper rounded-2xl shadow-2xl transition-all duration-500">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="font-mono text-xs text-paper/60 uppercase">CASE STUDY PREVIEW / 02</span>
+                        <button class="open-modal-btn font-mono text-xs text-softYellow hover:underline uppercase" data-target-modal="modal-02">Open Full Case Study →</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h4 class="font-display text-2xl font-bold mb-3 uppercase">Conversational Warmth</h4>
+                            <p class="font-sans text-paper/80 text-sm leading-relaxed mb-4">
+                                Shifting AI interactions away from sterile robot dialog into natural, responsive creative partner conversations.
+                            </p>
+                            <div class="flex space-x-3 font-mono text-xs text-softYellow">
+                                <span>#LLM</span>
+                                <span>#VOICE</span>
+                                <span>#UX</span>
+                            </div>
+                        </div>
+                        <div class="bg-paper/10 p-6 rounded-xl border border-paper/15 font-mono text-xs space-y-2">
+                            <div class="text-mutedRed">AI: "Hello. How can I assist your studio workflow today?"</div>
+                            <div class="text-paper/80">User: "Schedule our typography review for 3 PM."</div>
+                            <div class="text-mutedRed">AI: "Synced with calendar. Espresso ordered as well."</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 03 -->
+            <div class="project-item group relative border-b editorial-border pb-12 cursor-pointer transition-all duration-300" data-project="03" data-title="STUDIO CHECKBOOK" data-cat="EXPERIMENTAL / WEB" data-year="2026" data-color="#DD6B20">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-1 font-display text-3xl md:text-4xl text-charcoal/40 group-hover:text-warmOrange transition-colors font-bold">
+                        03
+                    </div>
+                    <div class="md:col-span-8">
+                        <h3 class="font-display text-4xl md:text-6xl font-bold uppercase tracking-tight group-hover:translate-x-4 transition-transform duration-300">
+                            Studio Checkbook
+                        </h3>
+                        <p class="mt-3 font-sans text-charcoal/70 max-w-xl text-sm md:text-base">
+                            An experimental publishing format exploring negative space, oversized typography, and digital art book composition.
+                        </p>
+                    </div>
+                    <div class="md:col-span-3 md:text-right font-mono text-xs text-charcoal/60 flex flex-col md:items-end space-y-1">
+                        <span class="px-2.5 py-1 bg-charcoal/5 rounded uppercase">EXPERIMENTAL / WEB</span>
+                        <span>2026</span>
+                    </div>
+                </div>
+                <div class="project-preview-box hidden mt-6 p-8 bg-charcoal text-paper rounded-2xl shadow-2xl transition-all duration-500">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="font-mono text-xs text-paper/60 uppercase">CASE STUDY PREVIEW / 03</span>
+                        <button class="open-modal-btn font-mono text-xs text-softYellow hover:underline uppercase" data-target-modal="modal-03">Open Full Case Study →</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h4 class="font-display text-2xl font-bold mb-3 uppercase">Digital Art Book</h4>
+                            <p class="font-sans text-paper/80 text-sm leading-relaxed mb-4">
+                                Defying standard portfolio conventions by creating an immersive browsing experience reminiscent of physical print editions.
+                            </p>
+                            <div class="flex space-x-3 font-mono text-xs text-softYellow">
+                                <span>#TYPOGRAPHY</span>
+                                <span>#SWISSGRID</span>
+                                <span>#CSS</span>
+                            </div>
+                        </div>
+                        <div class="bg-paper/10 p-6 rounded-xl border border-paper/15 font-mono text-xs space-y-2">
+                            <div class="text-warmOrange">STATUS: Published & Active</div>
+                            <div class="text-paper/60">Grid Alignment: 12-Column Fluid</div>
+                            <div class="text-paper/60">Color Palette: Cream, Charcoal, Muted Red</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Design Process & Iterations Section -->
+    <section id="process" class="py-32 bg-charcoal text-paper px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16 flex flex-col md:flex-row justify-between items-start md:items-end border-b border-paper/20 pb-6">
+                <div>
+                    <span class="font-mono text-xs tracking-widest text-softYellow uppercase block mb-2">CHAPTER 02</span>
+                    <h2 class="font-display text-4xl md:text-6xl font-bold uppercase tracking-tight">The Iteration Log</h2>
+                </div>
+                <div class="mt-4 md:mt-0 font-mono text-xs text-paper/60">
+                    CLICK TABS TO INSPECT STUDIES
+                </div>
+            </div>
+
+            <!-- Iterations Selector Tabs -->
+            <div class="flex flex-wrap gap-3 mb-12 font-mono text-xs">
+                <button class="iteration-tab px-5 py-3 rounded-lg bg-softYellow text-charcoal font-bold tracking-widest transition-all uppercase" data-index="0">01 — GRID</button>
+                <button class="iteration-tab px-5 py-3 rounded-lg bg-paper/10 text-paper hover:bg-paper/20 font-bold tracking-widest transition-all uppercase" data-index="1">02 — TYPE</button>
+                <button class="iteration-tab px-5 py-3 rounded-lg bg-paper/10 text-paper hover:bg-paper/20 font-bold tracking-widest transition-all uppercase" data-index="2">03 — COLOR</button>
+                <button class="iteration-tab px-5 py-3 rounded-lg bg-paper/10 text-paper hover:bg-paper/20 font-bold tracking-widest transition-all uppercase" data-index="3">04 — BALANCE</button>
+                <button class="iteration-tab px-5 py-3 rounded-lg bg-paper/10 text-paper hover:bg-paper/20 font-bold tracking-widest transition-all uppercase" data-index="4">05 — FINAL</button>
+            </div>
+
+            <!-- Iterations Content Panels -->
+            <div id="iteration-content-container" class="bg-paper/5 border border-paper/15 rounded-2xl p-8 md:p-12 min-h-[350px] flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-6">
+                        <span id="iter-badge" class="font-mono text-xs px-3 py-1 bg-softYellow text-charcoal rounded font-bold uppercase">STUDY 01 / GRID ARRANGE</span>
+                        <span id="iter-number" class="font-mono text-xs text-paper/50">ITERATION 01 OF 05</span>
+                    </div>
+                    <h3 id="iter-title" class="font-display text-3xl md:text-5xl font-bold uppercase mb-4">
+                        Establishing Asymmetrical Columns
+                    </h3>
+                    <p id="iter-desc" class="font-sans text-paper/80 text-base md:text-lg max-w-2xl leading-relaxed">
+                        Iterated through dozens of grid arrangements until striking the right balance between strict Swiss alignment and playful breathing room. Negative space acts as an active structural element rather than empty void.
+                    </p>
+                </div>
+                <div class="mt-12 pt-6 border-t border-paper/10 flex justify-between items-center font-mono text-xs text-paper/60">
+                    <span id="iter-annotation">ANNOTATION: RATIO 1:1.618 GOLDEN SECTION</span>
+                    <span>STUDIO ARCHIVE</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy & Typography Section -->
+    <section class="py-32 px-6 max-w-7xl mx-auto border-b editorial-border">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-6">
+                <span class="font-mono text-xs tracking-widest text-mutedRed uppercase block mb-3">MANIFESTO / 03</span>
+                <h2 class="font-display text-5xl md:text-7xl font-bold uppercase tracking-tight leading-none mb-8">
+                    TYPOGRAPHY<br>
+                    IS 80%<br>
+                    OF THE<br>
+                    DESIGN.
+                </h2>
+                <p class="font-sans text-lg text-charcoal/80 leading-relaxed">
+                    Most web portfolios look identical because they rely on the same predictable SaaS templates. Once the typographic hierarchy and character feel right, everything else falls into place naturally.
+                </p>
+            </div>
+            <div class="md:col-span-6 bg-charcoal text-paper p-10 md:p-14 rounded-2xl relative shadow-xl">
+                <div class="font-mono text-xs text-softYellow uppercase mb-4">[ CORE INQUIRY ]</div>
+                <blockquote class="font-display text-2xl md:text-3xl font-medium leading-snug mb-8">
+                    "Most websites are designed to be efficient. Some are designed to be remembered."
+                </blockquote>
+                <p class="font-sans text-sm text-paper/70 leading-relaxed">
+                    This project explores what happens when a digital interface prioritizes composition, personality, generous whitespace, emotion, and curiosity over standardized UI patterns.
+                </p>
+                <div class="mt-8 pt-6 border-t border-paper/20 flex justify-between font-mono text-xs text-paper/50">
+                    <span>STATUS: ACTIVE EXPERIMENT</span>
+                    <span>EDITION 2026</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-6 max-w-7xl mx-auto border-b editorial-border">
+        <div class="mb-16">
+            <span class="font-mono text-xs tracking-widest text-mutedRed uppercase block mb-2">CHAPTER 04</span>
+            <h2 class="font-display text-4xl md:text-6xl font-bold uppercase tracking-tight">About The Creator</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+            <div class="md:col-span-5">
+                <div class="font-display text-4xl md:text-5xl font-bold uppercase leading-tight text-charcoal">
+                    I LIKE MAKING THINGS THAT FEEL DIFFERENT.
+                </div>
+                <div class="mt-8 flex flex-wrap gap-2 font-mono text-xs">
+                    <span class="px-3 py-1.5 bg-charcoal/5 rounded uppercase">WEB DESIGN</span>
+                    <span class="px-3 py-1.5 bg-charcoal/5 rounded uppercase">DEVELOPMENT</span>
+                    <span class="px-3 py-1.5 bg-charcoal/5 rounded uppercase">AI EXPERIMENTS</span>
+                    <span class="px-3 py-1.5 bg-charcoal/5 rounded uppercase">TYPOGRAPHY</span>
+                </div>
+            </div>
+            <div class="md:col-span-7 space-y-6 font-sans text-lg text-charcoal/80 leading-relaxed">
+                <p>
+                    Hello. I am a multidisciplinary designer and developer who treats the browser as a canvas for tactile, editorial expression. I believe digital work shouldn't feel like filling out forms in spreadsheets.
+                </p>
+                <p>
+                    By merging Swiss graphic design principles, thoughtful negative space, and modern web technologies, I build experiences that spark curiosity and leave a lasting impression.
+                </p>
+                <div class="pt-6 font-mono text-xs text-charcoal/60">
+                    OBSERVATION: "Design is intelligence made visible."
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notes / Field Notes Section -->
+    <section id="notes" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="mb-16 flex justify-between items-end border-b editorial-border pb-6">
+            <div>
+                <span class="font-mono text-xs tracking-widest text-mutedRed uppercase block mb-2">CHAPTER 05</span>
+                <h2 class="font-display text-4xl md:text-6xl font-bold uppercase tracking-tight">Field Notes</h2>
+            </div>
+            <div class="font-mono text-xs text-charcoal/60 hidden md:block">
+                ISSN 2026-01X
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="p-8 bg-charcoal/5 rounded-2xl border editorial-border flex flex-col justify-between">
+                <div>
+                    <div class="font-mono text-xs text-mutedRed mb-3">NOTE / 01</div>
+                    <h3 class="font-display text-xl font-bold uppercase mb-3">The Death of Templates</h3>
+                    <p class="font-sans text-sm text-charcoal/70 leading-relaxed">
+                        When every SaaS app uses the exact same rounded card component and gradient glow, the internet loses its character.
+                    </p>
+                </div>
+                <div class="mt-8 font-mono text-xs text-charcoal/50">MAY 2026</div>
+            </div>
+
+            <div class="p-8 bg-charcoal/5 rounded-2xl border editorial-border flex flex-col justify-between">
+                <div>
+                    <div class="font-mono text-xs text-mutedRed mb-3">NOTE / 02</div>
+                    <h3 class="font-display text-xl font-bold uppercase mb-3">Whitespace as Matter</h3>
+                    <p class="font-sans text-sm text-charcoal/70 leading-relaxed">
+                        Negative space is not empty space. It is the framing that gives meaning to every typographic weight and pixel.
+                    </p>
+                </div>
+                <div class="mt-8 font-mono text-xs text-charcoal/50">JUNE 2026</div>
+            </div>
+
+            <div class="p-8 bg-charcoal/5 rounded-2xl border editorial-border flex flex-col justify-between">
+                <div>
+                    <div class="font-mono text-xs text-mutedRed mb-3">NOTE / 03</div>
+                    <h3 class="font-display text-xl font-bold uppercase mb-3">Tactile Code</h3>
+                    <p class="font-sans text-sm text-charcoal/70 leading-relaxed">
+                        Interactions should feel like turning heavy cotton pages or sliding printed cards across a drafting table.
+                    </p>
+                </div>
+                <div class="mt-8 font-mono text-xs text-charcoal/50">JULY 2026</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-charcoal text-paper py-24 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col justify-between min-h-[400px]">
+            <div>
+                <span class="font-mono text-xs tracking-widest text-softYellow uppercase block mb-4">END OF CHAPTER</span>
+                <div class="font-display text-6xl md:text-9xl font-bold uppercase tracking-tight leading-none mb-12">
+                    THAT'S ALL<br>
+                    <span class="text-softYellow">FOR NOW.</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pt-12 border-t border-paper/20 items-end">
+                <div class="md:col-span-6">
+                    <div class="font-display text-xl font-bold uppercase mb-2">Studio Checkbook</div>
+                    <p class="font-mono text-xs text-paper/60">Digital publishing and design experiments / 2026</p>
+                </div>
+                <div class="md:col-span-6 flex flex-wrap gap-8 md:justify-end font-mono text-xs tracking-widest uppercase">
+                    <a href="mailto:hello@studiocheckbook.io" class="hover:text-softYellow transition-colors">Email</a>
+                    <a href="https://github.com" target="_blank" class="hover:text-softYellow transition-colors">GitHub</a>
+                    <a href="https://linkedin.com" target="_blank" class="hover:text-softYellow transition-colors">LinkedIn</a>
+                    <a href="https://instagram.com" target="_blank" class="hover:text-softYellow transition-colors">Instagram</a>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-6 border-t border-paper/10 flex flex-col md:flex-row justify-between font-mono text-xs text-paper/50 gap-4">
+                <div>Made with curiosity and Swiss precision.</div>
+                <div>© 2026 STUDIO CHECKBOOK. ALL RIGHTS RESERVED.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Full Case Study Modals -->
+    <div id="case-study-modal" class="fixed inset-0 bg-charcoal/80 backdrop-blur-md z-50 flex items-center justify-center p-4 md:p-12 opacity-0 pointer-events-none transition-all duration-300">
+        <div id="modal-content-box" class="bg-paper text-charcoal w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl p-8 md:p-16 relative transform scale-95 transition-all duration-300">
+            <button id="close-modal-btn" class="absolute top-6 right-6 font-mono text-xs px-4 py-2 bg-charcoal text-paper rounded-full hover:bg-mutedRed transition-colors uppercase">
+                [ CLOSE X ]
+            </button>
+            <div id="modal-body-content">
+                <!-- Dynamically populated case study detail -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileCloseBtn = document.getElementById('mobile-close-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('translate-x-full');
+            });
+
+            mobileCloseBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('translate-x-full');
+                });
+            });
+
+            // Custom Cursor (Desktop Only)
+            const cursor = document.getElementById('custom-cursor');
+            const cursorText = document.getElementById('cursor-text');
+            const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
+
+            if (isDesktop) {
+                document.addEventListener('mousemove', (e) => {
+                    cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+                });
+
+                // Hover interactions for projects
+                const projectItems = document.querySelectorAll('.project-item');
+                projectItems.forEach(item => {
+                    item.addEventListener('mouseenter', () => {
+                        cursor.classList.remove('opacity-0', 'scale-75');
+                        cursor.classList.add('opacity-100', 'scale-100');
+                        cursorText.textContent = 'EXPLORE';
+                    });
+                    item.addEventListener('mouseleave', () => {
+                        cursor.classList.remove('opacity-100', 'scale-100');
+                        cursor.classList.add('opacity-0', 'scale-75');
+                    });
+                });
+            }
+
+            // Toggle Project Preview Accordions on Click
+            const projectItems = document.querySelectorAll('.project-item');
+            projectItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const previewBox = item.querySelector('.project-preview-box');
+                    const isHidden = previewBox.classList.contains('hidden');
+                    
+                    // Close all others first
+                    document.querySelectorAll('.project-preview-box').forEach(box => {
+                        box.classList.add('hidden');
+                    });
+
+                    if (isHidden) {
+                        previewBox.classList.remove('hidden');
+                    }
+                });
+            });
+
+            // Iterations Data and Tabs
+            const iterationsData = [
+                {
+                    badge: "STUDY 01 / GRID ARRANGE",
+                    title: "Establishing Asymmetrical Columns",
+                    desc: "Iterated through dozens of grid arrangements until striking the right balance between strict Swiss alignment and playful breathing room. Negative space acts as an active structural element.",
+                    annotation: "ANNOTATION: RATIO 1:1.618 GOLDEN SECTION"
+                },
+                {
+                    badge: "STUDY 02 / TYPE SPECIMEN",
+                    title: "Extreme Typographic Hierarchy",
+                    desc: "Tested oversized headings at 13vw viewport widths paired with concise editorial body copy. The typography itself functions as the primary visual imagery.",
+                    annotation: "ANNOTATION: SPACE GROTESK + INTER COMBO"
+                },
+                {
+                    badge: "STUDY 03 / COLOR PALETTE",
+                    title: "Warm Ivory & Ink Combinations",
+                    desc: "Discarded conventional pure white in favor of warm ivory paper backgrounds with muted red, cobalt, and soft yellow ink accents applied intentionally.",
+                    annotation: "ANNOTATION: PIGMENT RATIO 85% CREAM, 15% ACCENT"
+                },
+                {
+                    badge: "STUDY 04 / BALANCE & RHYTHM",
+                    title: "Tactile Micro-Interactions",
+                    desc: "Refined hover states, accordion previews, and custom cursor responses to make browsing feel like turning pages in a printed art publication.",
+                    annotation: "ANNOTATION: FLUID EASING 0.15S CUBIC-BEZIER"
+                },
+                {
+                    badge: "STUDY 05 / FINAL EDITION",
+                    title: "The Studio Checkbook Release",
+                    desc: "Synthesized all experimental variables into a unified digital experience that refuses standard SaaS templates in favor of pure editorial design.",
+                    annotation: "ANNOTATION: RELEASE EDITION 2026.1"
+                }
+            ];
+
+            const iterationTabs = document.querySelectorAll('.iteration-tab');
+            const iterBadge = document.getElementById('iter-badge');
+            const iterNumber = document.getElementById('iter-number');
+            const iterTitle = document.getElementById('iter-title');
+            const iterDesc = document.getElementById('iter-desc');
+            const iterAnnotation = document.getElementById('iter-annotation');
+            const iterContainer = document.getElementById('iteration-content-container');
+
+            iterationTabs.forEach((tab, index) => {
+                tab.addEventListener('click', () => {
+                    // Update active tab styles
+                    iterationTabs.forEach(t => {
+                        t.classList.remove('bg-softYellow', 'text-charcoal');
+                        t.classList.add('bg-paper/10', 'text-paper');
+                    });
+                    tab.classList.remove('bg-paper/10', 'text-paper');
+                    tab.classList.add('bg-softYellow', 'text-charcoal');
+
+                    // Fade transition effect
+                    iterContainer.style.opacity = '0.4';
+                    setTimeout(() => {
+                        const data = iterationsData[index];
+                        iterBadge.textContent = data.badge;
+                        iterNumber.textContent = `ITERATION 0${index + 1} OF 05`;
+                        iterTitle.textContent = data.title;
+                        iterDesc.textContent = data.desc;
+                        iterAnnotation.textContent = data.annotation;
+                        iterContainer.style.opacity = '1';
+                    }, 150);
+                });
+            });
+
+            // Modal System for Full Case Studies
+            const modal = document.getElementById('case-study-modal');
+            const modalContentBox = document.getElementById('modal-content-box');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const modalBodyContent = document.getElementById('modal-body-content');
+
+            const caseStudies = {
+                'modal-01': {
+                    title: "DNS Diagnostic Tool",
+                    subtitle: "Case Study / Infrastructure & UI",
+                    what: "An editorial design experiment exploring how negative space and oversized typography can make digital network diagnostics feel like printed art books.",
+                    why: "Most technical dashboards look sterile and uninspired. I wanted something that combined precise network telemetry with human-centric artistic layout.",
+                    process: "Iterated through 12 distinct layout variations for node status propagation, testing monospaced metrics against oversized Swiss grotesque headlines.",
+                    learned: "Typography hierarchy is 80% of web design. Once the type feels right, even complex diagnostic telemetry feels intuitive and artful."
+                },
+                'modal-02': {
+                    title: "AI Receptionist",
+                    subtitle: "Case Study / Voice & Automation",
+                    what: "An autonomous conversational interface designed to handle studio inquiries with personality, warmth, and immediate contextual precision.",
+                    why: "Standard chatbots feel robotic and tiresome. This experiment humanizes AI interactions through thoughtful editorial pacing and warm color tones.",
+                    process: "Mapped conversation states into modular cards and tested response latency with tactile visual feedback loops.",
+                    learned: "Conversational UI succeeds when it respects user pacing and maintains visual clarity without visual clutter."
+                },
+                'modal-03': {
+                    title: "Studio Checkbook",
+                    subtitle: "Case Study / Digital Art Book",
+                    what: "A digital publishing experiment exploring negative space, oversized typography, and editorial grids in browser environments.",
+                    why: "Portfolios shouldn't look like resumes. They should feel like opening a contemporary design book crafted with intention.",
+                    process: "Combined warm ivory paper backgrounds with deep charcoal ink and modular asymmetrical grids.",
+                    learned: "Emptiness is a feature. Generous negative space allows the visitor's eye to rest and appreciate the composition."
+                }
+            };
+
+            document.querySelectorAll('.open-modal-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const targetId = btn.getAttribute('data-target-modal');
+                    const study = caseStudies[targetId];
+
+                    if (study) {
+                        modalBodyContent.innerHTML = `
+                            <span class="font-mono text-xs text-mutedRed uppercase block mb-2">${study.subtitle}</span>
+                            <h2 class="font-display text-4xl md:text-6xl font-bold uppercase tracking-tight mb-8">${study.title}</h2>
+                            
+                            <div class="space-y-8 font-sans text-charcoal/80">
+                                <div>
+                                    <h3 class="font-mono text-xs uppercase tracking-widest text-charcoal/50 mb-2">What is it?</h3>
+                                    <p class="text-lg leading-relaxed">${study.what}</p>
+                                </div>
+                                <div class="p-6 bg-charcoal/5 rounded-2xl border editorial-border">
+                                    <h3 class="font-mono text-xs uppercase tracking-widest text-charcoal/50 mb-2">Why I made it</h3>
+                                    <blockquote class="font-display text-xl font-medium leading-snug">${study.why}</blockquote>
+                                </div>
+                                <div>
+                                    <h3 class="font-mono text-xs uppercase tracking-widest text-charcoal/50 mb-2">The Process</h3>
+                                    <p class="text-base leading-relaxed">${study.process}</p>
+                                </div>
+                                <div class="pt-6 border-t editorial-border">
+                                    <h3 class="font-mono text-xs uppercase tracking-widest text-mutedRed mb-2">What I learned</h3>
+                                    <div class="font-display text-2xl md:text-3xl font-bold uppercase tracking-tight text-charcoal">
+                                        "${study.learned}"
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        modal.classList.remove('opacity-0', 'pointer-events-none');
+                        modalContentBox.classList.remove('scale-95');
+                        modalContentBox.classList.add('scale-100');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+
+            const closeModal = () => {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                modalContentBox.classList.remove('scale-100');
+                modalContentBox.classList.add('scale-95');
+                document.body.style.overflow = 'auto';
+            };
+
+            closeModalBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
+            });
+        });
+    </script>
+</body>
+</html>
